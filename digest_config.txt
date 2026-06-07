@@ -1,0 +1,140 @@
+# ══════════════════════════════════════════════════════
+#  Medical Literature Digest — Configuration File
+#  Edit this file to change behaviour. No Python needed.
+#  Lines starting with # are comments (ignored).
+# ══════════════════════════════════════════════════════
+
+
+# ─── SCHEDULE ──────────────────────────────────────────
+# How many hours back to search (24 = last 24h, 48 = last 2 days, etc.)
+LOOKBACK_HOURS = 24
+
+# Send time note: configure the actual run time in Task Scheduler (Windows)
+# or Railway cron. Recommended: 06:00 UTC (= 08:00 Budapest summer time).
+
+
+# ─── ARTICLE CAPS ──────────────────────────────────────
+# Maximum number of articles per category. Set to 0 to disable a category.
+CAP_RCT           = 20
+CAP_GUIDELINE     = 10
+CAP_OBSERVATIONAL = 20
+CAP_META_ANALYSIS = 5
+CAP_AI_STUDIES    = 10
+
+
+# ─── AI MODEL ──────────────────────────────────────────
+# Options (cheapest to most capable):
+#   gpt-4o-mini          ~$0.001/day  ← current (recommended)
+#   gpt-3.5-turbo        ~$0.001/day  (slightly worse quality)
+#   gpt-4o               ~$0.05/day   (noticeably better)
+OPENAI_MODEL = gpt-4o-mini
+
+# Max tokens per summary (keep low to save cost; 120 = 2-3 sentences)
+SUMMARY_MAX_TOKENS = 120
+
+
+# ─── SOURCES ───────────────────────────────────────────
+# Toggle PubMed and/or medRxiv preprints
+USE_PUBMED   = yes
+USE_MEDRXIV  = yes
+
+# Include abstracts as collapsible sections in the email?
+INCLUDE_ABSTRACTS = yes
+
+# English-only results?
+ENGLISH_ONLY = yes
+
+
+# ─── EMAIL ─────────────────────────────────────────────
+# Recipient (can be a comma-separated list)
+EMAIL_TO = lzavorszky@outlook.com
+
+# Sender credentials — set via environment variables for security,
+# or paste directly here for local testing only (never commit to git).
+# EMAIL_FROM and EMAIL_PASS can also be set as env vars with the same names.
+EMAIL_FROM = 
+EMAIL_PASS = 
+
+
+# ══════════════════════════════════════════════════════
+#  SEARCH TERMS
+#  One term per line under each [DOMAIN] header.
+#  Add, remove, or edit terms freely.
+#  Remove a whole [DOMAIN] block to disable that domain.
+# ══════════════════════════════════════════════════════
+
+[DOMAIN: Critical Care / ICU]
+critical care
+intensive care units
+mechanical ventilation
+sepsis
+vasopressor
+ARDS
+ICU mortality
+hemodynamic monitoring
+ventilator-associated pneumonia
+Critical Care Echocardiography
+
+[DOMAIN: Emergency Medicine]
+emergency medicine
+emergency department
+resuscitation
+cardiac arrest
+point-of-care ultrasound
+POCUS
+out-of-hospital cardiac arrest
+
+[DOMAIN: Microbiology]
+antimicrobial resistance
+bacteremia
+nosocomial infection
+ESKAPE pathogens
+Staphylococcus aureus
+Enterococcus faecalis
+Pseudomonas aeruginosa
+Klebsiella pneumonia
+carbapenem resistant
+Acinetobacter
+carbapenemase
+MRSA
+Candida auris
+Clostridioides difficile
+bloodstream infection
+
+[DOMAIN: Infectious Diseases]
+antibiotic therapy
+carbapenem
+Pseudomonas aeruginosa
+fungal infection
+multidrug resistant
+ESBL
+colistin
+cefiderocol
+aztreonam avibactam
+ceftazidime avibactam
+imipenem relebactam
+hospital-acquired infection
+
+[DOMAIN: TDM / PK-PD]
+therapeutic drug monitoring
+pharmacokinetics
+PK/PD antibiotics
+beta-lactam TDM
+augmented renal clearance
+continuous infusion antibiotic
+vancomycin AUC
+meropenem pharmacokinetics
+piperacillin tazobactam pharmacokinetics
+model-informed precision dosing
+population pharmacokinetics ICU
+linezolid
+
+[DOMAIN: Anesthesia]
+anesthesia
+anesthesiology
+sedation ICU
+perioperative
+propofol infusion
+ketamine analgesia
+remimazolam
+dexmedetomidine
